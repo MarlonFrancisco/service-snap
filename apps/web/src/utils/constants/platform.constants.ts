@@ -13,4 +13,4 @@ export const LEGAL_PAGES_UPDATED_AT = new Date('2026-11-12T00:00:00.000Z');
  * páginas para negócios. Atualize quando o texto dessas páginas mudar: o Google
  * ignora o lastmod de sites em que ele muda sem o conteúdo mudar.
  */
-export const MARKETING_PAGES_UPDATED_AT = new Date('2026-11-05T00:00:00.000Z');
+export const MARKETING_PAGES_UPDATED_AT = new Date('2026-11-30T00:00:00.000Z');

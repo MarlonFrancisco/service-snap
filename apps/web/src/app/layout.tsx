@@ -4,6 +4,9 @@ import { ReviewsModal } from '@/components/layout/reviews-modal';
 import { AnalyticsProvider, QueryProvider } from '@/providers';
 import { SOCIAL_PROFILE_URLS } from '@/utils/constants/social-profiles.constants';
 import {
+  CONTACT_EMAIL,
+  ORGANIZATION_DESCRIPTION,
+  SITE_ALTERNATE_NAMES,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
@@ -77,27 +80,46 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: serializeJsonLd({
               '@context': 'https://schema.org',
-              '@type': 'WebSite',
-              // O Google usa `name` como nome do site nos resultados.
-              name: SITE_NAME,
-              alternateName: SITE_TITLE,
-              description: SITE_DESCRIPTION,
-              url: SITE_URL,
-              image: `${SITE_URL}/og-image.png`,
-              publisher: {
-                '@type': 'Organization',
-                name: SITE_NAME,
-                url: SITE_URL,
-                // Quadrado e acima de 112 px, como o Google pede para o logo.
-                logo: `${SITE_URL}/icon-512.png`,
-                sameAs: SOCIAL_PROFILE_URLS,
-              },
-              inLanguage: 'pt-BR',
-              potentialAction: {
-                '@type': 'SearchAction',
-                target: `${SITE_URL}/booking?query={search_term_string}`,
-                'query-input': 'required name=search_term_string',
-              },
+              '@graph': [
+                {
+                  '@type': 'Organization',
+                  '@id': `${SITE_URL}/#organization`,
+                  name: SITE_NAME,
+                  alternateName: SITE_ALTERNATE_NAMES,
+                  url: SITE_URL,
+                  // Quadrado e acima de 112 px, como o Google pede para o logo.
+                  logo: {
+                    '@type': 'ImageObject',
+                    url: `${SITE_URL}/icon-512.png`,
+                    width: 512,
+                    height: 512,
+                  },
+                  description: ORGANIZATION_DESCRIPTION,
+                  email: CONTACT_EMAIL,
+                  areaServed: [
+                    { '@type': 'Country', name: 'Brasil' },
+                    { '@type': 'Country', name: 'Portugal' },
+                  ],
+                  sameAs: SOCIAL_PROFILE_URLS,
+                },
+                {
+                  '@type': 'WebSite',
+                  '@id': `${SITE_URL}/#website`,
+                  // O Google usa `name` e `alternateName` como nome do site.
+                  name: SITE_NAME,
+                  alternateName: SITE_ALTERNATE_NAMES,
+                  description: SITE_DESCRIPTION,
+                  url: SITE_URL,
+                  image: `${SITE_URL}/og-image.png`,
+                  publisher: { '@id': `${SITE_URL}/#organization` },
+                  inLanguage: 'pt-BR',
+                  potentialAction: {
+                    '@type': 'SearchAction',
+                    target: `${SITE_URL}/booking?query={search_term_string}`,
+                    'query-input': 'required name=search_term_string',
+                  },
+                },
+              ],
             }),
           }}
         />
