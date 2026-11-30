@@ -4,9 +4,16 @@ export const SITE_URL =
 export const SITE_NAME = 'ServiceSnap';
 
 /** Título e descrição da home; o layout e o JSON-LD usam os mesmos. */
-export const SITE_TITLE = 'ServiceSnap — Agende serviços perto de você';
+export const SITE_TITLE =
+  'ServiceSnap (ssnap.io): agende ou receba agendamentos';
 export const SITE_DESCRIPTION =
-  'Encontre profissionais e agende serviços perto de você: beleza, bem-estar, saúde, pets, aulas e muito mais. Veja os horários livres e confirme na hora.';
+  'ServiceSnap (ssnap.io): agende serviços perto de você ou use o sistema de agendamento no seu negócio, com agenda online e lembretes. Brasil e Portugal.';
+
+/** Outros nomes da marca, para o Google nos distinguir de apps com o mesmo nome. */
+export const SITE_ALTERNATE_NAMES = ['ssnap.io', 'ServiceSnap (ssnap.io)'];
+
+export const ORGANIZATION_DESCRIPTION =
+  'Plataforma de agendamento online no Brasil e em Portugal: clientes agendam serviços com hora marcada e negócios usam o ServiceSnap como sistema de agendamento.';
 
 export const CONTACT_EMAIL = 'general@ssnap.io';
 

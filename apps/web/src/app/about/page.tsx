@@ -3,20 +3,20 @@ import { createPageMetadata } from '@/utils/helpers/site-metadata.helper';
 import Link from 'next/link';
 
 export const metadata = createPageMetadata({
-  title: 'Sobre nós | ServiceSnap',
+  title: 'Sobre o ServiceSnap (ssnap.io) | Brasil e Portugal',
   description:
-    'Conheça o ServiceSnap, a plataforma brasileira que conecta clientes a barbearias, salões, spas e outros profissionais com agendamento online.',
+    'Conheça o ServiceSnap (ssnap.io): agendamento online para clientes e sistema de agendamento para negócios com hora marcada, no Brasil e em Portugal.',
   path: '/about',
 });
 
 const STORY_SECTIONS = [
   {
     title: 'Nossa história',
-    text: 'O ServiceSnap nasceu da visão de simplificar a forma como as pessoas encontram e agendam serviços locais no Brasil. Percebemos que profissionais qualificados perdiam tempo gerenciando agendamentos manualmente, enquanto clientes tinham dificuldade para encontrar serviços de forma rápida e confiável.',
+    text: 'O ServiceSnap nasceu da visão de simplificar a forma como as pessoas encontram e agendam serviços, e a forma como os negócios com hora marcada organizam a sua agenda. Percebemos que profissionais qualificados perdiam tempo marcando horários à mão, enquanto os clientes tinham dificuldade para encontrar um horário de forma rápida e confiável. Hoje atendemos negócios e clientes no Brasil e em Portugal.',
   },
   {
     title: 'Nossa missão',
-    text: 'Transformar a experiência de agendamento no Brasil, eliminando barreiras entre clientes e profissionais. Todo mundo merece acesso fácil a serviços de qualidade, e os profissionais merecem ferramentas modernas para gerenciar seus negócios.',
+    text: 'Transformar a experiência de agendamento no Brasil e em Portugal, eliminando barreiras entre clientes e profissionais. Todo mundo merece acesso fácil a serviços de qualidade, e os profissionais merecem ferramentas modernas para gerenciar seus negócios.',
   },
 ];
 
@@ -65,8 +65,9 @@ export default function AboutPage() {
             Conectando pessoas aos melhores profissionais de serviços locais
           </h1>
           <p className="mt-[18px] text-[19px] leading-[1.6] text-[#5F5C6E]">
-            Um marketplace brasileiro para encontrar, comparar e agendar de
-            beleza e saúde a oficinas e consultorias.
+            Uma plataforma de agendamento online, no Brasil e em Portugal, para
+            encontrar e agendar serviços, e um sistema de agendamento para quem
+            atende com hora marcada.
           </p>
         </div>
 
